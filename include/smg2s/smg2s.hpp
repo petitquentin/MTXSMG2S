@@ -156,7 +156,9 @@ void nonherm(S probSize, Nilpotent<S> nilp, parMatrixSparse<T,S> *Am, parVector<
         auto AM = matAop.AM(nilp);
         matAop.copy(MA);
         matAop.MatAXPY(AM, -1);
-        fact /= factorial<double, int>(k, k);
+        // MatAXPY scales its argument in place, so matAop already carries
+        // 1/(k-1)!: multiplying by 1/k gives the exponential coefficient 1/k!.
+        fact = 1.0 / double(k);
         Am->MatAXPY(matAop, fact);
     }
 
@@ -312,7 +314,9 @@ void nonsymm(S probSize, Nilpotent<S> nilp, parMatrixSparse<T,S> *Am, parVector<
         matAop.copy(MA);
         //matAop.MatAYPX(AM, 0);
         matAop.MatAXPY(AM, -1);
-        fact /= factorial<double, int>(k, k);
+        // MatAXPY scales its argument in place, so matAop already carries
+        // 1/(k-1)!: multiplying by 1/k gives the exponential coefficient 1/k!.
+        fact = 1.0 / double(k);
         Am->MatAXPY(matAop, fact);
     }
 
@@ -400,7 +404,9 @@ void nonsymmconj(S probSize, Nilpotent<S> nilp, parMatrixSparse<T,S> *Am, parVec
         matAop.copy(MA);
         //matAop.MatAYPX(AM, 0);
         matAop.MatAXPY(AM, -1);
-        fact /= factorial<double, int>(k, k);
+        // MatAXPY scales its argument in place, so matAop already carries
+        // 1/(k-1)!: multiplying by 1/k gives the exponential coefficient 1/k!.
+        fact = 1.0 / double(k);
         Am->MatAXPY(matAop, fact);
     }
 
