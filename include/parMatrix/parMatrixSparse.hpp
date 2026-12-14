@@ -924,7 +924,7 @@ parMatrixSparse<T,S> parMatrixSparse<T,S>::AM(Nilpotent<S> nilp){
     	    for(it = dynmat_loc[i].begin(); it != dynmat_loc[i].end(); ++it){
     	    	auto j =  it->first;
     	    	    //if not the index of zeros in nilpotent
-    	    	if (!std::binary_search(IndOfZeros.begin(), IndOfZeros.end(), row-offset-offset)&& it->second != T(0) ){
+    	    	if (!std::binary_search(IndOfZeros.begin(), IndOfZeros.end(), row-offset)&& it->second != T(0) ){
     	    	    prod.SetValueLocal(i-offset, j, it->second);
     	    	}
     	    }	
@@ -939,7 +939,7 @@ parMatrixSparse<T,S> parMatrixSparse<T,S>::AM(Nilpotent<S> nilp){
              std::vector<S> rcollect;	       	
              for(auto r = lprocbound_map[id]; r < lprocbound_map[id] + MIN(offset, uprocbound_map[id] - lprocbound_map[id]); r++){
                 if( (r - offset >= lprocbound_map[rid]) && (r - offset < uprocbound_map[rid]) ){
-                    if ( !std::binary_search(IndOfZeros.begin(), IndOfZeros.end(), r-offset-offset) ){
+                    if ( !std::binary_search(IndOfZeros.begin(), IndOfZeros.end(), r-offset) ){
 		        rcollect.push_back(r);
                     }
                 }
